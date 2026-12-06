@@ -13,4 +13,4 @@ I've had the privilege of working with a wide range of technologies and framewor
 
 📫 Catch me on [linkedin](https://www.linkedin.com/in/thomasbertok/)\
 📚 Check out my [resumé](https://thomasbertok.github.io/thomasbertok/)\
-💼 Download my [resumé](https://thomasbertok.github.io/thomasbertok/Thomas-Bertok-Resume.pdf)
+💼 Download my [resumé](https://thomasbertok.github.io/thomasbertok/Thomas-Bertok-CV.pdf)
