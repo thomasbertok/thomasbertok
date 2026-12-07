@@ -1,57 +1,481 @@
+/* Fonts: self-hosted variable WOFF2 (Montserrat, OFL). */
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/montserrat-latin-wght-normal.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/montserrat-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Design tokens. Each is light-dark(light, dark).
+   Both themes use the slate palette as the base (light = its pale end, dark = its
+   deep end). Headings, subtext and links borrow from the green palette: mint and
+   sage on dark, deep greens on light. */
+:root {
+  --bg: light-dark(#c7cfd1, #06141b);
+  --surface: light-dark(#d5dcde, #11212d);
+  --rule: light-dark(#9ba8ab, #253745);
+  --muted: light-dark(#235347, #8eb69b);
+  --text: light-dark(#11212d, #ccd0cf);
+  --heading: light-dark(#163832, #daf1de);
+  --accent: light-dark(#163832, #daf1de);
+  /* Dark-only background glows (transparent in the light theme) */
+  --glow-a: light-dark(transparent, #11212d);
+  --glow-b: light-dark(transparent, rgb(11 43 38 / 0.75));
+
+  --font-heading: "Montserrat", system-ui, sans-serif;
+  --font-body: "Montserrat", system-ui, sans-serif;
+
+  --rail: 19rem;
+  --gap: clamp(3rem, 9vw, 8rem);
+  color-scheme: light dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
-  font-family: "Source Code Pro", monospace;
-  color: #332f2d;
-  background-color: #fefaf0;
-  letter-spacing: -0.033rem;
-  font-weight: 400;
-}
-
-.background {
-  display: block;
-  position: fixed;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  background: url(background.jpg) no-repeat center center;
-  background-size: cover;
+  margin: 0;
+  background-color: var(--bg);
+  background-image: radial-gradient(
+    70rem 50rem at 8% -5%,
+    var(--glow-a),
+    transparent 70%
+  );
+  background-repeat: no-repeat;
   background-attachment: fixed;
-  opacity: 0.5;
-  filter: blur(33px);
-}
-
-.break {
-  break-before: always;
-  display: block;
-  clear: both;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  font-weight: 600;
+  text-wrap: pretty;
+  accent-color: var(--accent);
+  scrollbar-color: var(--rule) transparent;
+  -webkit-font-smoothing: antialiased;
 }
 
 h1,
 h2,
-h3,
-h4,
-h5 {
-  opacity: 0.9;
+h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--heading);
+  text-wrap: balance;
 }
 
-h2 {
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+}
+
+::selection {
+  background: var(--heading);
+  color: var(--bg);
+}
+
+[id] {
+  scroll-margin-top: 2rem;
+}
+
+a {
+  color: var(--accent);
   text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition:
+    text-decoration-thickness 0.2s ease,
+    text-underline-offset 0.2s ease,
+    color 0.2s ease;
 }
 
-.badges span {
-  cursor: default;
-  transition: transform 0.125s linear;
-  transform: scale(1);
+a:hover {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
 }
 
-.badges > span:hover {
-  transform: scale(1.125);
-  background-color: rgb(254, 249, 195);
+@media (prefers-reduced-motion: reduce) {
+  a {
+    transition: none;
+  }
 }
 
-.more-block {
-  display: none;
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
-span:hover + .more-block {
-  display: inline-block;
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--accent);
+  color: var(--bg);
+  z-index: 10;
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+/* Layout */
+.page {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  column-gap: var(--gap);
+  max-width: 79rem;
+  margin: 0 auto;
+  padding: clamp(3rem, 9vw, 8rem) clamp(1.5rem, 5vw, 4rem);
+}
+
+.rail {
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 6.5rem;
+  padding-top: 0.5rem;
+}
+
+.photo {
+  display: block;
+  width: 6.5rem;
+  height: 6.5rem;
+  margin-bottom: 2.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Identity */
+.name {
+  font-size: clamp(3rem, 7vw, 4.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  width: min-content; /* one word per line */
+}
+
+.title {
+  margin-top: 1.75rem;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.where {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
+.contact {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 2.25rem;
+}
+
+.contact a {
+  font-weight: 700;
+}
+
+/* Rail sections */
+.rail h2 {
+  font-size: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  margin-bottom: 1.5rem;
+}
+
+.skills dt {
+  font-weight: 700;
+}
+
+.skills dd {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.skills dd:last-child {
+  margin-bottom: 0;
+}
+
+.langs {
+  list-style: none;
+  padding: 0;
+  font-size: 0.9375rem;
+}
+
+.langs li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.langs span {
+  color: var(--muted);
+}
+
+/* Content sections */
+.content h2 {
+  font-size: 1.125rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  margin-bottom: 3rem;
+}
+
+.summary {
+  text-wrap: balance;
+  max-width: 62ch;
+  font-weight: 500;
+  font-size: 1.3125rem;
+  line-height: 1.65;
+}
+
+.entry {
+  container-type: inline-size;
+}
+
+.entry + .entry {
+  margin-top: 4.5rem;
+}
+
+.entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: 1.5rem;
+  row-gap: 0.125rem;
+  margin-bottom: 0.5rem;
+}
+
+.entry-head h3 {
+  font-size: 1.25rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.entry-head h3 {
+  flex: 1 1 0;
+  min-width: min(100%, 16rem);
+}
+
+/* React to the entry's own width: stack the date under a long title */
+@container (max-width: 34rem) {
+  .entry-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.dates {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.place {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  margin-bottom: 1.75rem;
+}
+
+.entry ul {
+  max-width: 62ch;
+  padding-left: 1.125rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.entry li::marker {
+  color: var(--muted);
+}
+
+.stack {
+  max-width: 62ch;
+  margin-top: 1.75rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.stack strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.plain {
+  max-width: 62ch;
+}
+
+.cta {
+  text-wrap: balance;
+  max-width: 62ch;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+.cta + .pdf {
+  margin-top: 1.5rem;
+}
+
+.pdf {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+/* The rail is taller than a laptop screen, so it only sticks when the whole
+   rail fits in the viewport. Otherwise it scrolls with the page. */
+@media (min-width: 56.01rem) and (min-height: 100rem) {
+  .rail {
+    position: sticky;
+    top: clamp(3rem, 9vw, 8rem);
+  }
+}
+
+/* Narrow screens: one column, identity first */
+@media (max-width: 56rem) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 4.5rem;
+  }
+
+  /* Identity first, then content, then skills and languages */
+  .rail {
+    display: contents;
+  }
+
+  .rail > header {
+    order: 0;
+  }
+
+  .content {
+    order: 1;
+  }
+
+  .skills,
+  .langs-section {
+    order: 2;
+  }
+
+  .name {
+    font-size: clamp(3rem, 15vw, 4.5rem);
+  }
+}
+
+/* Tech items brighten on hover (pointer devices only) */
+.tech {
+  transition: color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .tech:hover {
+    color: var(--heading);
+  }
+}
+
+/* Grain: breaks up banding in the dark gradients */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-color-scheme: dark) {
+  body::before {
+    opacity: 0.045;
+  }
+}
+
+/* Optical alignment: trim the line-height gap above and below headings */
+@supports (text-box: trim-both cap alphabetic) {
+  h1,
+  .content h2 {
+    text-box: trim-both cap alphabetic;
+  }
+}
+
+/* Section rules draw in from the left as they scroll into view */
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .content h2 {
+      position: relative;
+      border-top: 0;
+    }
+
+    .content h2::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 1px;
+      background: var(--rule);
+      transform-origin: left;
+      animation: draw-rule linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+  }
+}
+
+@keyframes draw-rule {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }

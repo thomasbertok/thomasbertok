@@ -1,14 +1,182 @@
+/* Print / PDF: one column, A4, compact. Fits on one page. White background, black text, deep-green headings, subtext and links. */
 @page {
-    size: A4 portrait;
-    margin: 1.5cm;
+  size: A4 portrait;
+  margin: 1.4cm 1.5cm;
+}
+
+:root {
+  --bg: #fff;
+  --surface: #fff;
+  --rule: #bbb;
+  --muted: #235347;
+  --text: #000;
+  --heading: #163832;
+  --accent: #163832;
+  color-scheme: light;
+}
+
+/* rem-based spacing from style.css scales down with this */
+html {
+  font-size: 11.5px;
 }
 
 body {
-    font-family: "Source Code Pro", monospace, sans-serif;
-    background: #fff;
-    color: #000;
+  line-height: 1.45;
+  background-image: none;
 }
 
-.background {
-    display: none;
+.skip,
+.photo,
+.pdf,
+.contact-cta {
+  display: none;
+}
+
+a {
+  text-decoration: none;
+}
+
+.page {
+  display: block;
+  max-width: none;
+  padding: 0;
+}
+
+/* Header block: name + title, then contact on one line */
+.rail {
+  position: static;
+  display: block;
+}
+
+.name {
+  font-size: 28pt;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  width: auto;
+}
+
+.title {
+  margin-top: 0.35rem;
+  font-size: 1.15rem;
+}
+
+.where {
+  margin-top: 0.2rem;
+  font-size: 0.95rem;
+}
+
+.contact {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin-top: 0.4rem;
+}
+
+/* Skills as compact two-column rows */
+.rail h2,
+.content h2 {
+  margin-bottom: 0.5rem;
+  padding-top: 0.4rem;
+  font-size: 1.05rem;
+}
+
+.skills,
+.langs-section {
+  margin-top: 1rem;
+}
+
+.skills dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 1.25rem;
+  row-gap: 0.15rem;
+}
+
+.skills dd {
+  margin-bottom: 0;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.skills dt {
+  font-size: 1rem;
+}
+
+.langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.langs li {
+  gap: 0.4rem;
+}
+
+/* Main content */
+.content {
+  gap: 1.1rem;
+  padding-top: 0;
+  margin-top: 1rem;
+}
+
+.summary {
+  max-width: none;
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+.entry + .entry {
+  margin-top: 0.9rem;
+}
+
+.entry-head {
+  margin-bottom: 0;
+}
+
+.entry-head h3 {
+  font-size: 1.1rem;
+}
+
+.dates,
+.place {
+  font-size: 0.95rem;
+}
+
+.place {
+  margin-bottom: 0.4rem;
+}
+
+.entry ul {
+  max-width: none;
+  gap: 0.25rem;
+}
+
+.stack {
+  max-width: none;
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+}
+
+.plain {
+  max-width: none;
+}
+
+.entry,
+.skills {
+  break-inside: avoid;
+}
+
+h2,
+h3 {
+  break-after: avoid;
+}
+
+/* Screen-only effects */
+body::before {
+  display: none;
+}
+
+h1,
+h2 {
+  text-box: normal;
 }
