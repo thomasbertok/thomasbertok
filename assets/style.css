@@ -381,33 +381,106 @@ a:focus-visible {
   }
 }
 
-/* Narrow screens: one column, identity first */
+/* Narrow screens: one column, tighter type and spacing */
 @media (max-width: 56rem) {
-  .page {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 4.5rem;
+  body {
+    font-size: 1rem;
+    line-height: 1.6;
   }
 
-  /* Identity first, then content, then skills and languages */
-  .rail {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.5rem;
+    padding-block: 2rem 3rem;
+  }
+
+  /* Flatten rail and content so sections can be reordered:
+     identity, summary, skills, experience, education, languages, contact */
+  .rail,
+  .content {
     display: contents;
   }
 
+  .rail > header { order: 0; }
+  .content > section:nth-child(1) { order: 1; } /* summary */
+  .skills { order: 2; }
+  .content > section:nth-child(2) { order: 3; } /* experience */
+  .content > section:nth-child(3) { order: 4; } /* education */
+  .langs-section { order: 5; }
+  .contact-cta { order: 6; }
+
+  /* Photo beside the name */
   .rail > header {
-    order: 0;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 1.25rem;
+    align-items: center;
   }
 
-  .content {
-    order: 1;
-  }
-
-  .skills,
-  .langs-section {
-    order: 2;
+  .photo {
+    grid-row: 1;
+    width: 5rem;
+    height: 5rem;
+    margin: 0;
   }
 
   .name {
-    font-size: clamp(3rem, 15vw, 4.5rem);
+    font-size: clamp(1.75rem, 8vw, 2.5rem);
+    line-height: 1;
+    width: auto;
+  }
+
+  .rail > header > :not(.photo):not(.name) {
+    grid-column: 1 / -1;
+  }
+
+  .title {
+    margin-top: 1.25rem;
+    font-size: 1.125rem;
+  }
+
+  .contact {
+    margin-top: 1.25rem;
+    gap: 0.25rem;
+  }
+
+  .rail h2,
+  .content h2 {
+    font-size: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .summary {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  .skills dd {
+    margin-bottom: 1rem;
+  }
+
+  .entry + .entry {
+    margin-top: 2.5rem;
+  }
+
+  .entry-head h3 {
+    font-size: 1.125rem;
+  }
+
+  .place {
+    margin-bottom: 1rem;
+  }
+
+  .entry ul {
+    gap: 0.625rem;
+  }
+
+  .stack {
+    margin-top: 1rem;
+  }
+
+  .cta {
+    font-size: 1.25rem;
   }
 }
 
