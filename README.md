@@ -12,5 +12,5 @@ I've had the privilege of working with a wide range of technologies and framewor
 🌟 Here you can find some of the projects I'm working on, always learning new technologies, putting it together bit by bit. This text was mainly written by _ai_, but under my thorough supervision. 
 
 📫 Catch me on [linkedin](https://www.linkedin.com/in/thomasbertok/)\
-📚 Check out my [resumé](https://thomasbertok.github.io/thomasbertok/)\
-💼 Download my [resumé](https://thomasbertok.github.io/thomasbertok/Thomas-Bertok-CV.pdf)
+📚 Check out my [resumé](https://cv.bertouk.com/)\
+💼 Download my [resumé](https://cv.bertouk.com/Thomas-Bertok-CV.pdf)

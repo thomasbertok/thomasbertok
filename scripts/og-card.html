@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- Source for assets/og-image.png (1200x630 share card). Regenerate with scripts/make-images.sh -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Share card</title>
+    <style>
+      @font-face {
+        font-family: "Montserrat";
+        font-weight: 100 900;
+        src: url("../assets/fonts/montserrat-latin-wght-normal.woff2") format("woff2");
+      }
+      * { box-sizing: border-box; margin: 0; }
+      html, body { width: 1200px; height: 630px; background: #06141b; }
+      body {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 72px 84px;
+        font-family: "Montserrat", sans-serif;
+        color: #ccd0cf;
+      }
+      .name {
+        font-size: 128px;
+        line-height: 0.98;
+        letter-spacing: -0.02em;
+        font-weight: 700;
+        color: #daf1de;
+      }
+      .title {
+        margin-top: 28px;
+        font-size: 40px;
+        font-weight: 600;
+      }
+      .tags {
+        margin-top: 12px;
+        font-size: 28px;
+        font-weight: 500;
+        color: #8eb69b;
+      }
+      .domain {
+        font-size: 36px;
+        font-weight: 700;
+        color: #daf1de;
+        border-top: 2px solid #253745;
+        padding-top: 28px;
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <div class="name">Thomas<br />Bertok</div>
+      <div class="title">Senior Frontend Engineer</div>
+      <div class="tags">React, React Native, TypeScript</div>
+    </div>
+    <div class="domain">cv.bertouk.com</div>
+  </body>
+</html>
